@@ -1,0 +1,12 @@
+# Editor swap files
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Dependencies / build output
+node_modules/
+dist/
+build/

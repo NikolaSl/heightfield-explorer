@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>HeightField Explorer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>HeightField Explorer</h1>
+      <p>VoxelSpace-style terrain viewer, procedural heightmap laboratory, and browser-only surface renderer.</p>
+    </div>
+    <div class="status">
+      <span id="fps">FPS: --</span>
+      <span id="mapInfo">Map: 512×512</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="viewer">
+      <canvas id="view" width="640" height="360"></canvas>
+      <div class="help">
+        <strong>Controls:</strong>
+        W/S move forward/back, A/D turn, Z/X lift up/down, Q/E tilt up/down,
+        mouse drag look, mouse wheel lift, Reset camera button recenters.
+      </div>
+    </section>
+
+    <aside class="panel">
+      <section class="card">
+        <h2>Terrain generator</h2>
+        <label for="preset">Preset</label>
+        <select id="preset"></select>
+
+        <div class="row">
+          <label for="seed">Seed</label>
+          <input id="seed" type="number" value="1">
+          <button id="randomSeed">Random</button>
+        </div>
+
+        <label for="generatorCode">Custom JavaScript generator</label>
+        <textarea id="generatorCode" spellcheck="false"></textarea>
+
+        <div class="buttons">
+          <button id="runGenerator">Generate</button>
+          <button id="copyPreset">Copy preset</button>
+        </div>
+        <pre id="generatorError"></pre>
+      </section>
+
+      <section class="card">
+        <h2>Files</h2>
+        <label>Load grayscale heightmap image</label>
+        <input type="file" id="heightFile" accept="image/*">
+
+        <label>Load colormap image</label>
+        <input type="file" id="colorFile" accept="image/*">
+
+        <div class="buttons">
+          <button id="clearFileFields">Clear file fields</button>
+          <button id="exportHeightmap">Export heightmap PNG</button>
+          <button id="exportScreenshot">Export screenshot</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Camera / render</h2>
+
+        <label><input id="followTerrain" type="checkbox"> Follow terrain</label>
+
+        <label for="clearance">Terrain clearance</label>
+        <input id="clearance" type="range" min="10" max="220" value="80">
+
+        <label for="heightScale">Height scale</label>
+        <input id="heightScale" type="range" min="40" max="600" value="220">
+
+        <label for="drawDistance">Draw distance</label>
+        <input id="drawDistance" type="range" min="100" max="1500" value="800">
+
+        <label for="fov">FOV</label>
+        <input id="fov" type="range" min="30" max="110" value="70">
+
+        <label for="speed">Flight speed</label>
+        <input id="speed" type="range" min="20" max="500" value="140">
+
+        <label for="resolution">Render resolution</label>
+        <select id="resolution">
+          <option value="320x180">320×180, fast</option>
+          <option value="480x270">480×270</option>
+          <option value="640x360" selected>640×360</option>
+          <option value="800x450">800×450</option>
+        </select>
+
+        <div class="buttons">
+          <button id="resetCamera">Reset camera</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Post processing</h2>
+        <div class="buttons">
+          <button id="normalizeMap">Normalize</button>
+          <button id="invertMap">Invert</button>
+          <button id="smoothMap">Smooth</button>
+          <button id="terraceMap">Terrace</button>
+          <button id="recolorMap">Recolor</button>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
